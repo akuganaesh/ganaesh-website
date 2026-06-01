@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A.Ku.Ganaesh — Transformation strategist. Converting stalled strategic initiatives into measurable outcomes.">
+<title>A.Ku.Ganaesh — Transformation Strategist</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Libre+Franklin:ital,wght@0,300..700;1,400..600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+/* ============================================================
+   Design tokens — A.Ku.Ganaesh
+   ============================================================ */
+:root {
+  /* Colors */
+  --ink:          #0E1F33;
+  --ink-700:      #16314E;
+  --ink-600:      #1F4368;
+  --slate:        #3A4D60;
+  --gold:         #A87E2E;
+  --gold-700:     #8A6722;
+  --gold-bright:  #D9B25A;
+  --gold-tint:    #F3ECDB;
+  --paper:        #FFFFFF;
+  --paper-warm:   #F7F4EE;
+  --line:         #E7E2D8;
+  --fg-1:         #0E1F33;
+  --fg-2:         #34465A;
+  --fg-3:         #6B7888;
+  --on-ink-1:     #F6F4EF;
+  --on-ink-2:     #B9C4D1;
+  --on-ink-3:     #8597AB;
+
+  /* Type */
+  --font-serif: 'Newsreader', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --font-sans:  'Libre Franklin', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-mono:  'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Scale */
+  --fs-display: clamp(44px, 6vw, 72px);
+  --fs-h1:      clamp(34px, 4vw, 52px);
+  --fs-h2:      clamp(26px, 3vw, 36px);
+  --fs-h3:      22px;
+  --fs-lead:    clamp(18px, 2vw, 21px);
+  --fs-body:    17px;
+  --fs-small:   15px;
+  --fs-caption: 13px;
+  --fs-eyebrow: 12px;
+
+  /* Line heights */
+  --lh-tight:   1.08;
+  --lh-snug:    1.22;
+  --lh-body:    1.62;
+  --lh-relaxed: 1.70;
+
+  /* Letter spacing */
+  --ls-display: -0.02em;
+  --ls-heading: -0.012em;
+  --ls-eyebrow: 0.16em;
+
+  /* Shadows */
+  --shadow-card: 0 1px 0 rgba(14,31,51,0.04), 0 8px 28px rgba(14,31,51,0.07);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur: 220ms;
+
+  /* Layout */
+  --maxw: 1200px;
+  --maxw-prose: 680px;
+}
+
+/* ============================================================
+   Reset
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--fg-2);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+
+/* ============================================================
+   Layout utilities
+   ============================================================ */
+.container {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* ============================================================
+   Typography
+   ============================================================ */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+}
+.eyebrow-bright {
+  color: var(--gold-bright);
+}
+
+.rule-gold {
+  width: 48px;
+  height: 2px;
+  background: var(--gold);
+  border: none;
+  margin: 0;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
+  font-weight: 400;
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-heading);
+  color: var(--fg-1);
+  margin-top: 14px;
+}
+.section-title-light {
+  color: var(--on-ink-1);
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  padding: 13px 22px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background var(--dur) var(--ease-out),
+              color var(--dur) var(--ease-out),
+              border-color var(--dur) var(--ease-out);
+  text-decoration: none;
+  border: 1.5px solid transparent;
+}
+.btn-primary {
+  background: var(--ink);
+  color: var(--on-ink-1);
+  border-color: var(--ink);
+}
+.btn-primary:hover {
+  background: var(--ink-700);
+  border-color: var(--ink-700);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--on-ink-1);
+  border-color: rgba(246, 244, 239, 0.35);
+}
+.btn-ghost:hover {
+  background: rgba(246, 244, 239, 0.08);
+  border-color: rgba(246, 244, 239, 0.6);
+}
+.btn-gold {
+  background: var(--gold);
+  color: #1A1305;
+  border-color: var(--gold);
+  font-weight: 600;
+}
+.btn-gold:hover {
+  background: var(--gold-700);
+  border-color: var(--gold-700);
+}
+.btn-outline-light {
+  background: transparent;
+  color: var(--on-ink-1);
+  border-color: rgba(246, 244, 239, 0.35);
+}
+.btn-outline-light:hover {
+  background: rgba(246, 244, 239, 0.08);
+  border-color: rgba(246, 244, 239, 0.6);
+}
+
+/* Text link with gold underline */
+.text-link {
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--dur) var(--ease-out);
+}
+.text-link:hover { text-decoration-color: var(--ink); }
+.text-link::after {
+  content: '\00a0→';
+  display: inline;
+  transition: margin-left var(--dur) var(--ease-out);
+}
+.text-link:hover::after { margin-left: 3px; }
+
+/* ============================================================
+   Navigation
+   ============================================================ */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+.wordmark {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  line-height: 1;
+}
+.wordmark .accent { color: var(--gold); }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--fg-2);
+  transition: color var(--dur) var(--ease-out);
+}
+.nav-links a:hover { color: var(--ink); }
+
+/* ============================================================
+   Hero
+   ============================================================ */
+.hero {
+  background: var(--ink);
+  padding: 100px 0 96px;
+}
+.hero-content {
+  max-width: 720px;
+}
+.hero-name {
+  font-family: var(--font-serif);
+  font-size: var(--fs-display);
+  font-weight: 400;
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-display);
+  color: var(--on-ink-1);
+  margin-bottom: 28px;
+}
+.hero-location {
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  color: var(--on-ink-3);
+  letter-spacing: 0.06em;
+  margin-bottom: 28px;
+  display: block;
+}
+.hero-tagline {
+  font-family: var(--font-sans);
+  font-size: var(--fs-lead);
+  font-weight: 400;
+  line-height: var(--lh-relaxed);
+  color: var(--on-ink-2);
+  margin-bottom: 44px;
+  max-width: 560px;
+}
+.hero-tagline strong {
+  color: var(--on-ink-1);
+  font-weight: 400;
+}
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ============================================================
+   Section scaffolding
+   ============================================================ */
+.section {
+  padding: 88px 0;
+}
+.section-alt {
+  background: var(--paper-warm);
+}
+.section-dark {
+  background: var(--ink);
+}
+.section-header {
+  margin-bottom: 52px;
+}
+
+/* ============================================================
+   Vision
+   ============================================================ */
+.vision-body {
+  max-width: var(--maxw-prose);
+}
+.vision-body p {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-relaxed);
+  color: var(--fg-2);
+  margin-bottom: 22px;
+}
+.vision-body p:last-child { margin-bottom: 0; }
+
+/* ============================================================
+   Methodology
+   ============================================================ */
+.horizons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 44px;
+}
+.horizon-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 32px 28px;
+  box-shadow: var(--shadow-card);
+}
+.horizon-id {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  display: block;
+}
+.horizon-name {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 400;
+  color: var(--fg-1);
+  line-height: 1.28;
+  margin-bottom: 16px;
+}
+.horizon-card p {
+  font-size: var(--fs-small);
+  line-height: var(--lh-relaxed);
+  color: var(--fg-2);
+}
+.methodology-coda {
+  font-family: var(--font-serif);
+  font-size: clamp(18px, 2vw, 21px);
+  font-style: italic;
+  color: var(--fg-1);
+  padding: 22px 28px;
+  border-left: 2px solid var(--gold);
+  background: var(--gold-tint);
+  border-radius: 0 4px 4px 0;
+  line-height: 1.5;
+}
+
+/* ============================================================
+   How I Work — evidence cases
+   ============================================================ */
+.cases {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.case {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 40px;
+  padding: 36px 0;
+  border-top: 1px solid var(--line);
+}
+.case:last-child { border-bottom: 1px solid var(--line); }
+.case-meta {
+  padding-top: 4px;
+}
+.case-figure {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+.case-domain {
+  font-family: var(--font-sans);
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 6px;
+}
+.case-mode {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--fg-3);
+  letter-spacing: 0.04em;
+}
+.case-body p {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--fg-2);
+}
+
+/* ============================================================
+   What I Focus On
+   ============================================================ */
+.focus-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.focus-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 32px 28px;
+  box-shadow: var(--shadow-card);
+}
+.focus-card .eyebrow {
+  margin-bottom: 14px;
+}
+.focus-card-title {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 400;
+  color: var(--fg-1);
+  line-height: 1.28;
+  margin-bottom: 16px;
+}
+.focus-card p {
+  font-size: var(--fs-small);
+  line-height: var(--lh-relaxed);
+  color: var(--fg-2);
+}
+
+/* ============================================================
+   What Others Say
+   ============================================================ */
+.testimonials {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.testimonial {
+  padding: 44px 0;
+  border-top: 1px solid rgba(246, 244, 239, 0.1);
+  max-width: 800px;
+}
+.testimonial:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+.testimonial blockquote {
+  font-family: var(--font-serif);
+  font-size: clamp(20px, 2.4vw, 26px);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.46;
+  letter-spacing: var(--ls-heading);
+  color: var(--on-ink-1);
+  margin-bottom: 24px;
+}
+.testimonial blockquote p + p {
+  margin-top: 16px;
+}
+.testimonial-attr-name {
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--on-ink-1);
+  display: block;
+  margin-bottom: 4px;
+}
+.testimonial-attr-role {
+  font-family: var(--font-sans);
+  font-size: var(--fs-caption);
+  color: var(--on-ink-3);
+  letter-spacing: 0.01em;
+  display: block;
+}
+
+/* ============================================================
+   Thinking Out Loud
+   ============================================================ */
+.thinking-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+}
+.thinking-col h3 {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h3);
+  font-weight: 400;
+  color: var(--fg-1);
+  line-height: 1.3;
+  margin-bottom: 24px;
+}
+.article-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.article-list li {
+  display: grid;
+  grid-template-columns: 14px 1fr;
+  gap: 10px;
+  align-items: baseline;
+}
+.article-list li::before {
+  content: '—';
+  color: var(--gold);
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
+}
+.article-list li span {
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--fg-2);
+}
+.thinking-col p {
+  font-size: var(--fs-small);
+  line-height: var(--lh-relaxed);
+  color: var(--fg-2);
+  margin-bottom: 24px;
+}
+
+/* ============================================================
+   Connect
+   ============================================================ */
+.connect-inner {
+  max-width: 560px;
+}
+.connect-title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
+  font-weight: 400;
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-heading);
+  color: var(--on-ink-1);
+  margin-top: 14px;
+  margin-bottom: 20px;
+}
+.connect-body {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-relaxed);
+  color: var(--on-ink-2);
+  margin-bottom: 36px;
+}
+.connect-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.connect-email {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  color: var(--on-ink-3);
+  display: block;
+}
+.connect-email a {
+  color: var(--gold-bright);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(217, 178, 90, 0.4);
+  transition: text-decoration-color var(--dur) var(--ease-out);
+}
+.connect-email a:hover {
+  text-decoration-color: var(--gold-bright);
+}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.site-footer {
+  background: var(--ink);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 24px 0;
+}
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-copy {
+  font-size: var(--fs-caption);
+  color: var(--on-ink-3);
+}
+
+/* ============================================================
+   Mobile responsive
+   ============================================================ */
+@media (max-width: 900px) {
+  .container { padding: 0 24px; }
+  .horizons { grid-template-columns: 1fr; }
+  .focus-grid { grid-template-columns: 1fr; }
+  .thinking-grid { grid-template-columns: 1fr; gap: 40px; }
+  .case { grid-template-columns: 1fr; gap: 12px; }
+  .case-meta { display: flex; align-items: baseline; gap: 20px; padding-top: 0; }
+  .section { padding: 64px 0; }
+  .hero { padding: 72px 0 68px; }
+}
+
+@media (max-width: 600px) {
+  .container { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hero-actions { flex-direction: column; }
+  .hero-actions .btn { justify-content: center; width: 100%; }
+  .connect-actions { flex-direction: column; }
+  .connect-actions .btn { justify-content: center; width: 100%; }
+  .footer-inner { flex-direction: column; gap: 8px; text-align: center; }
+  .case-meta { flex-direction: column; gap: 6px; }
+  .section { padding: 52px 0; }
+  .hero { padding: 56px 0 52px; }
+  .section-header { margin-bottom: 36px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     Navigation
+     ============================================================ -->
+<nav class="site-nav" aria-label="Site navigation">
+  <div class="container">
+    <div class="nav-inner">
+      <div class="wordmark" aria-label="A.Ku.Ganaesh">A.Ku.<span class="accent">Ganaesh</span></div>
+      <ul class="nav-links">
+        <li><a href="#vision">Vision</a></li>
+        <li><a href="#methodology">Methodology</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#thinking">Writing</a></li>
+        <li><a href="#connect">Connect</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================
+     Hero
+     ============================================================ -->
+<header class="hero" id="top">
+  <div class="container">
+    <div class="hero-content">
+      <span class="hero-location">Singapore · APAC</span>
+      <h1 class="hero-name">A.Ku.Ganaesh</h1>
+      <p class="hero-tagline">
+        Transformation strategist. <strong>I convert stalled strategic initiatives into measurable outcomes</strong> — typically within months where others have been unable to move for years.
+      </p>
+      <div class="hero-actions">
+        <a href="https://www.linkedin.com/in/akuganaesh/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Connect on LinkedIn</a>
+        <a href="https://calendly.com/akuganaesh/30min" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Book a 30-minute coffee</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================
+     Vision
+     ============================================================ -->
+<section class="section" id="vision" aria-labelledby="vision-heading">
+  <div class="container">
+    <div class="section-header">
+      <hr class="rule-gold">
+      <span class="eyebrow" style="margin-top:14px;">Vision</span>
+      <h2 class="section-title" id="vision-heading">Businesses can be extraordinary forces for good</h2>
+    </div>
+    <div class="vision-body">
+      <p>The problem today is short-termism. Businesses that optimise for the share price at the expense of everyone else. The intentions of businesses, employees, and societies do not align — and the primary cause is entirely within the business's control.</p>
+      <p>The alternative is purpose-first business that realises financial performance as a by-product. When this works, employees feel connected to something larger than themselves. The ecosystem supports the business because it is in its own interest to do so. Shareholders, employees, and society all benefit. My long-term ambition is to make this alignment the norm.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     Methodology
+     ============================================================ -->
+<section class="section section-alt" id="methodology" aria-labelledby="methodology-heading">
+  <div class="container">
+    <div class="section-header">
+      <hr class="rule-gold">
+      <span class="eyebrow" style="margin-top:14px;">Methodology</span>
+      <h2 class="section-title" id="methodology-heading">Three horizons, active simultaneously</h2>
+    </div>
+    <div class="horizons">
+      <div class="horizon-card">
+        <span class="horizon-id">H1</span>
+        <div class="horizon-name">The Corporate Executive</div>
+        <p>Full-time enterprise leadership. This horizon funds the present and provides the platform from which the other two are built. My mandate: help organisations rediscover their purpose, align their people to it, and accelerate toward ambitious goals with certainty. I operate this horizon efficiently — excelling while protecting time and energy for H2 and H3.</p>
+      </div>
+      <div class="horizon-card">
+        <span class="horizon-id">H2</span>
+        <div class="horizon-name">The Non-Executive Director Portfolio</div>
+        <p>Building a portfolio of advisory and board appointments across growth-stage organisations. Currently enrolled in the Veblen Director Programme at the Advise stage, with one advisory appointment in place. Target: paid NED roles with capital-events exposure — M&amp;A, IPOs, strategic pivots — by 2027–2029.</p>
+      </div>
+      <div class="horizon-card">
+        <span class="horizon-id">H3</span>
+        <div class="horizon-name">Influencer of a Powerful NED Network</div>
+        <p>The emerging future. Every published thought leadership piece, every board relationship, every connection in the director community seeds H3 right now. When H3 is sufficiently realised, financial freedom is secured independently of H1, and the mission achieves systemic reach.</p>
+      </div>
+    </div>
+    <div class="methodology-coda">
+      H1 funds the present. H2 reduces H1 dependency. H3 makes H1 financially unnecessary.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     How I Work
+     ============================================================ -->
+<section class="section" id="work" aria-labelledby="work-heading">
+  <div class="container">
+    <div class="section-header">
+      <hr class="rule-gold">
+      <span class="eyebrow" style="margin-top:14px;">How I work</span>
+      <h2 class="section-title" id="work-heading">Ambiguity-to-action conversion</h2>
+    </div>
+    <div class="cases">
+
+      <div class="case">
+        <div class="case-meta">
+          <div class="case-figure">~$200M</div>
+          <span class="case-domain">Product delivery</span>
+          <span class="case-mode">Enable Mode</span>
+        </div>
+        <div class="case-body">
+          <p>~US$200M in recurring cost reduction and 100% team setup in Year 1. Year 2 added a 20% delivery uplift and 18% improvement in employee satisfaction. A transformation discussed for six years across three CTO tenures — and a major consulting engagement — had produced no tangible progress. I framed the definition of done, structured an acceleration pivot, and enabled the organisation's own Agile coaches to take ownership. They had not previously seen themselves as the leaders of the transformation. They became exactly that.</p>
+        </div>
+      </div>
+
+      <div class="case">
+        <div class="case-meta">
+          <div class="case-figure">2 months</div>
+          <span class="case-domain">AI Security</span>
+          <span class="case-mode">Enable Mode</span>
+        </div>
+        <div class="case-body">
+          <p>The organisation's first AI Security framework delivered in two months. First AI Security Controls Library in three months. Zero dedicated investment or additional capacity. Six months stalled despite expert Managing Directors and Executive Directors on the problem. I diagnosed the root cause in one week, escalated to the Group CISO, secured an Accountable Executive, and established a structured cadence that gave the existing specialists the conditions to act. The budget was right-sized from US$10.4M to US$5M in the process.</p>
+        </div>
+      </div>
+
+      <div class="case">
+        <div class="case-meta">
+          <div class="case-figure">300→90</div>
+          <span class="case-domain">Speed to production</span>
+          <span class="case-mode">Lead Mode</span>
+        </div>
+        <div class="case-body">
+          <p>Speed-to-Production cut from 300+ days to approximately 90 days — the measure subsequently adopted for Group-level performance reporting. No internal owner existed. I led the full lifecycle personally: conception, design, build, testing, rollout, training, adoption, and monitoring. Once ambiguity was eliminated and the cadence was standardised, I handed it to the Enterprise PMO and exited.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     What I Focus On
+     ============================================================ -->
+<section class="section section-alt" id="focus" aria-labelledby="focus-heading">
+  <div class="container">
+    <div class="section-header">
+      <hr class="rule-gold">
+      <span class="eyebrow" style="margin-top:14px;">What I focus on</span>
+      <h2 class="section-title" id="focus-heading">Three simultaneous tracks</h2>
+    </div>
+    <div class="focus-grid">
+      <div class="focus-card">
+        <span class="eyebrow">Executive</span>
+        <div class="focus-card-title">Chief Transformation Officer pathway</div>
+        <p>Primary targets: Chief Transformation Officer, Head of Strategic Execution, Chief Strategy Officer, Group Head of Strategy and Transformation. 14+ years across financial services, insurance, medical devices, and aviation. The deepest track record is in banking. Open to any sector where the transformation complexity is high and the ambiguity is real.</p>
+      </div>
+      <div class="focus-card">
+        <span class="eyebrow">Board &amp; Advisory</span>
+        <div class="focus-card-title">Non-executive director portfolio</div>
+        <p>Enrolled in the Veblen Director Programme. Current stage: Advise. First advisory appointment in place: My Bridge International, healthcare access. Working toward paid NED roles with capital-events exposure by 2027–2029. Board opportunities require active effort. I am making that effort now.</p>
+      </div>
+      <div class="focus-card">
+        <span class="eyebrow">Thought Leadership</span>
+        <div class="focus-card-title">Transformation and AI</div>
+        <p>Two published bodies of work on LinkedIn. A transformation article series on what transformation actually is and the psychology of igniting it. An AI research series — four reports with original metrics, including the Current Replacement Index and a Governance Overhead ratio. Both series direct to LinkedIn.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     What Others Say
+     ============================================================ -->
+<section class="section section-dark" id="testimonials" aria-labelledby="testimonials-heading">
+  <div class="container">
+    <div class="section-header">
+      <hr class="rule-gold">
+      <span class="eyebrow eyebrow-bright" style="margin-top:14px;">What others say</span>
+      <h2 class="section-title section-title-light" id="testimonials-heading">Senior leaders on the work</h2>
+    </div>
+    <div class="testimonials">
+
+      <div class="testimonial">
+        <blockquote>
+          <p>"Expanding the strategic view where needed and narrowing the focus where it matters, spotlighting blind spots, connecting the organisation with the initiative, and supporting strategy activation."</p>
+        </blockquote>
+        <span class="testimonial-attr-name">Ian Pestelos</span>
+        <span class="testimonial-attr-role">Managing Director, Delivery Excellence</span>
+      </div>
+
+      <div class="testimonial">
+        <blockquote>
+          <p>"Despite being a generalist stepping into a specialist domain that was ambiguous and continuously evolving, Ganaesh quickly brought the relevant stakeholders together around a unified purpose, established a structured cadence, and got people working with discipline."</p>
+          <p>"What sets Ganaesh apart is his ability to step into situations where ambiguity has paralysed progress, impose structure without waiting for perfect conditions, and generate momentum that senior leaders can rally behind."</p>
+        </blockquote>
+        <span class="testimonial-attr-name">Narmada Natarajaperumal</span>
+        <span class="testimonial-attr-role">Head of Portfolio Strategy and Transformation for Cybersecurity</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     Thinking Out Loud
+     ============================================================ -->
+<section class="section" id="thinking" aria-labelledby="thinking-heading">
+  <div class="container">
+    <div class="section-header">
+      <hr class="rule-gold">
+      <span class="eyebrow" style="margin-top:14px;">Thinking out loud</span>
+      <h2 class="section-title" id="thinking-heading">Published on LinkedIn</h2>
+    </div>
+    <div class="thinking-grid">
+
+      <div class="thinking-col">
+        <h3>Transformation series</h3>
+        <ul class="article-list">
+          <li><span>What transformation actually is — and why most organisations are pursuing something else entirely.</span></li>
+          <li><span>Why organisations must transform: the structural forces that make the status quo unsustainable.</span></li>
+          <li><span>The psychology of igniting transformation: what separates the organisations that move from those that only meet.</span></li>
+        </ul>
+        <a href="https://www.linkedin.com/in/akuganaesh/" target="_blank" rel="noopener noreferrer" class="text-link">Read the series on LinkedIn</a>
+      </div>
+
+      <div class="thinking-col">
+        <h3>AI research series</h3>
+        <p>Four reports on how AI may reshape everyday life — without the hype. The series covers personal, professional, social, and enterprise dimensions. Original metrics include the Current Replacement Index and a Governance Overhead ratio. Key finding: AI currently reduces effort in existing roles rather than replacing people. In a max-AI state, governance overhead sits at approximately 21% across all dimensions.</p>
+        <a href="https://www.linkedin.com/in/akuganaesh/" target="_blank" rel="noopener noreferrer" class="text-link">Read the research on LinkedIn</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     Connect
+     ============================================================ -->
+<section class="section section-dark" id="connect" aria-labelledby="connect-heading">
+  <div class="container">
+    <div class="connect-inner">
+      <hr class="rule-gold">
+      <h2 class="connect-title" id="connect-heading">Start a conversation</h2>
+      <p class="connect-body">If you are working on something ambitious and ambiguity is the obstacle, I am worth thirty minutes of your time.</p>
+      <div class="connect-actions">
+        <a href="https://calendly.com/akuganaesh/30min" target="_blank" rel="noopener noreferrer" class="btn btn-gold">Book a 30-minute coffee</a>
+        <a href="https://www.linkedin.com/in/akuganaesh/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">Connect on LinkedIn</a>
+      </div>
+      <span class="connect-email">or email <a href="mailto:akuganaesh@gmail.com">akuganaesh@gmail.com</a></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     Footer
+     ============================================================ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="wordmark" style="color: var(--on-ink-2);">A.Ku.<span style="color: var(--gold-bright);">Ganaesh</span></div>
+      <div class="footer-copy">Singapore &middot; 2026</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
